@@ -1,21 +1,29 @@
 Conclusiones del ejercicio
 
-1. Las pruebas sobre SauceDemo.com utilizando el standard_user generan un contexto apropiado para aprender y practicar procesos de pruebas automatizadas. Al ser un entorno controlado, los resultados de calidad nos permiten validar tanto la funcionalidad como la robustez de los scripts de pruebas automatizadas.
+1. Las API de petstore.swagger.io constituyen un entorno idóneo para el dominio del ciclo de vida de los datos (CRUD). Al ser API que permiten persistir cambios reales (crear, leer, actualizar y eliminar), ofrece un contexto de pruebas de estado donde no solo se valida la respuesta inmediata del servidor, sino la integridad y coherencia de los datos a lo largo de una secuencia lógica de peticiones, fundamental para probar la persistencia en arquitecturas backend.
 
-2. La autenticación con standard_user es altamente predecible y estable. Es ideal para validar que el framework (Serenity) inyecte correctamente las credenciales y maneje la sesión sin bloqueos inesperados.
+2. La predictibilidad de los endpoint en petstore.swagger.io facilitan la implementación de pruebas de contrato y validación de esquemas. Las API permiten confirmar que los modelos de respuesta se mantienen consistentes frente a los tipos de datos esperados. Esta estabilidad técnica facilita la creación de scripts de automatización que no solo verifican códigos de estado, sino que auditan la estructura precisa de los objetos JSON, garantizando que el contrato entre el cliente y el servidor se cumpla estrictamente.
 
-3. El flujo desde la selección de productos hasta la finalización de la compra (checkout) en general es consistente. Las pruebas confirman que los elementos (botones, campos de texto, etc) mantienen identificadores estables (atributo de datos o data attribute) que agregan estabilidad al mapeo de elementos en los procesos de pruebas, lo cual es vital para reducir la fragilidad de los selectores en las pruebas automatizadas.
+3. El diseño de las API permite una implementación de cierto modo robusta. Al trabajar con un framework como karate, se favorece el modelado de los scripts de prueba. Logrando desacoplar la lógica de negocio de las peticiones HTTP, que los scripts sean altamente reutilizables y escalables ante futuros cambios en los endpoint o en la lógica del sistema.
 
-4. Aunque el sitio web es funcional, es una excelente plataforma para probar casos negativos. Por ejemplo, intentar realizar la compra con campos vacíos o datos inválidos revela cómo el sitio maneja (o a veces ignora) las validaciones del lado del cliente.
+4. Las API de petstore.swagger.io conforman una plataforma de aprendizaje para la ejecución de pruebas y manejo de excepciones, permitiendo probar la resiliencia de los servicios asegurando la respuesta consistente, un aspecto crítico para la calidad en el desarrollo de servicios.
 
-5. La estructura del sitio se presta perfectamente para aplicar screenplay como arquitectura general del proyecto y Page Object Model (POM) como capa de definición de interfaces de usuario, es decir; el lugar donde se mapean los elementos del sitio web, haciendo que la consistencia de los elementos permita que las clases definidas sean reutilizables y de simple mantenibilidad.
+5. Las pruebas de API validan la lógica de negocio pura y los datos. Esto permite obtener un feedback mucho más rápido, estable y temprano en el ciclo de vida del desarrollo (Shift-Left Testing), facilitando la integración continua y el despliegue rápido sin las limitaciones de los tiempos de carga de los navegadores.
+Probar a este nivel de API asegura que los sistemas se comuniquen correctamente, previniendo errores de integración que, de llegar a ambientes productivos, serían exponencialmente más costosos de reparar. La calidad de la API es, en última instancia, la garantía de que el ecosistema completo funcionará como un todo cohesionado.
+
+6. La trascendencia de las pruebas de API radica en su capacidad para blindar el núcleo lógico de la aplicación, asegurando que, independientemente de cómo cambie la GUI, el sistema se mantenga seguro, consistente y confiable ante cualquier demanda.
 
 Hallazgos
 
-1. En el home del aplicativo, al ingresar un usuario y contraseña no validos en los campos destinados, se muestra una notificación (error-message-container) que no permite visualizar correctamente el mensaje 'Epic sadface: Username and password do not match any user in this service'.
+1. Al ejecutar la API de actualización (PUT) https://petstore.swagger.io/v2/user/{username}, se permite enviar la clave/valor "username": "" vacía en el respectivo body request, lo que altera la gestión posterior del usuario ya que no puede ser consultado o eliminado.
 
-2. No se hace validación de campos para los input First Name y Last Name. Es decir, que se permite ingresar números, letras y/o caracteres especiales.
+2. Al ejecutar la API de actualización (PUT) https://petstore.swagger.io/v2/user/{username}, no se muestra status 400 y description 'Invalid username supplied' para un usuario no valido.
 
-3. Al remover los productos del carrito de compras y dejarlo vacío en la sección Your Cart, se permite hacer clic en el botón Checkout y avanzar a las secciones siguientes ('Checkout: Your Information', 'Checkout: Overview' y 'Checkout: Complete!') hasta finalizar o completar la compra con cero productos y se muestra el mensaje de exito.
+3. Al ejecutar la API de actualización (PUT) https://petstore.swagger.io/v2/user/{username}, no se muestra status 404 y description 'User not found' para un usuario no encontrado.
 
-4. Cuando se tienen productos adicionados al carrro de compras y se usa la opción de menu (bm-burger-button) 'Reset App State', se vacia el carrito de compras pero el boton 'Remove' de los productos no vuelve a su estado 'Add to cart'. 
+4. Al ejecutar la API de creación (POST) https://petstore.swagger.io/v2/user, el body response siempre muestra el valor de la clave unknown. Ejemplo: "type": "unknown".
+
+5. Al ejecutar la API de actualización (PUT) https://petstore.swagger.io/v2/user/{username}, el body response siempre muestra el valor de la clave unknown. Ejemplo: "type": "unknown".
+
+6. Al ejecutar la API de eliminación (DELETE) https://petstore.swagger.io/v2/user/{username}, el body response siempre muestra el valor de la clave unknown. Ejemplo: "type": "unknown"
+  
