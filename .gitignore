@@ -1,0 +1,18 @@
+# IDEs
+.idea/
+*.iml
+*.iws
+*.ipr
+out/
+
+# Gradle
+.gradle/
+build/
+!gradle/wrapper/gradle-wrapper.jar
+
+# Reportes de Karate
+target/
+
+# Sistema
+.DS_Store
+Thumbs.db
