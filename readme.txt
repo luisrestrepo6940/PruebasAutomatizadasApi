@@ -1,4 +1,4 @@
-Proyecto de pruebas automatizadas API para crear un usuario, buscar un usuario, actualizar el nombre y el correo de un usuario, buscar el usuario actualizado y eliminar un usuario en el sitio web https://petstore.swagger.io
+Proyecto de pruebas automatizadas API para un CRUD (crear un usuario, buscar un usuario, actualizar el nombre y el correo de un usuario, buscar el usuario actualizado y eliminar un usuario) en el sitio web https://petstore.swagger.io
 
 Paso a paso para su clonado y configuración en local
 
