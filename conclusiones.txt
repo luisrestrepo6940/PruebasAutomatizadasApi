@@ -9,7 +9,7 @@ Conclusiones del ejercicio
 4. Las API de petstore.swagger.io conforman una plataforma de aprendizaje para la ejecución de pruebas y manejo de excepciones, permitiendo probar la resiliencia de los servicios asegurando la respuesta consistente, un aspecto crítico para la calidad en el desarrollo de servicios.
 
 5. Las pruebas de API validan la lógica de negocio pura y los datos. Esto permite obtener un feedback mucho más rápido, estable y temprano en el ciclo de vida del desarrollo (Shift-Left Testing), facilitando la integración continua y el despliegue rápido sin las limitaciones de los tiempos de carga de los navegadores.
-Probar a este nivel de API asegura que los sistemas se comuniquen correctamente, previniendo errores de integración que, de llegar a ambientes productivos, serían exponencialmente más costosos de reparar. La calidad de la API es, en última instancia, la garantía de que el ecosistema completo funcionará como un todo cohesionado.
+Probar a este nivel de API asegura que los sistemas se comuniquen correctamente, previniendo errores de integración que, de llegar a ambientes productivos, serían exponencialmente más costosos de reparar. La calidad de la API es, en última instancia, la garantía de que el ecosistema completo funcionará cohesionado.
 
 6. La trascendencia de las pruebas de API radica en su capacidad para blindar el núcleo lógico de la aplicación, asegurando que, independientemente de cómo cambie la GUI, el sistema se mantenga seguro, consistente y confiable ante cualquier demanda.
 
